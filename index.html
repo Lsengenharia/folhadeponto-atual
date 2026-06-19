@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Folha de Ponto Ls Engenharia e Climatizçaõ</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="js/app.js" defer></script>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div class="logo">
+        <img src="imgs/logo/logo.png" alt="logotipo" title="logo-Ls" loading="lazy">
+    </div>
+    </header>
+    <h1>Folha de Ponto</h1>
+    <p class="subtitle">Seus dados são salvos automaticamente neste navegador</p>
+    
+    <div class="form-group">
+        <label for="nome">Nome do Funcionário</label>
+        <input type="text" id="nome" placeholder="Digite o nome completo" oninput="salvarDados()">
+    </div>
+
+    <div class="form-group">
+        <label for="data">Data</label>
+        <input type="date" id="data" disabled>
+    </div>
+
+    <div class="grid-inputs">
+        <div class="time-control">
+            <label>Entrada</label>
+            <input type="time" id="entrada" value="09:00" disabled>
+            <button class="btn-register" onclick="registrarAgora('entrada')">Registrar Agora</button>
+        </div>
+
+        <div class="time-control">
+            <label>Saída Almoço</label>
+            <input type="time" id="saida_almoco" disabled>
+            <button class="btn-register" onclick="registrarAgora('saida_almoco')">Registrar Agora</button>
+        </div>
+
+        <div class="time-control">
+            <label>Volta Almoço</label>
+            <input type="time" id="entrada_almoco" disabled>
+            <button class="btn-register" onclick="registrarAgora('entrada_almoco')">Registrar Agora</button>
+        </div>
+
+        <div class="time-control">
+            <label>Saída</label>
+            <input type="time" id="saida" value="18:00" disabled>
+            <button class="btn-register" onclick="registrarAgora('saida')">Registrar Agora</button>
+        </div>
+    </div>
+
+    <div class="button-container">
+        <button class="btn-pdf" onclick="gerarPDF()">Gerar PDF Final</button>
+    </div>
+</div>
+</body>
+</html>
